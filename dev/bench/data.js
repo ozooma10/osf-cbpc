@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1781640597729,
+  "lastUpdate": 1796868068516,
   "repoUrl": "https://github.com/ozooma10/osf-cbpc",
   "entries": {
     "OSF CBPC": [
@@ -104,6 +104,58 @@ window.BENCHMARK_DATA = {
             "range": "± 0",
             "unit": "ns/lookup",
             "extra": "median 1.42 ns, mean 1.42 ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "98544147+ozooma10@users.noreply.github.com",
+            "name": "ozooma10",
+            "username": "ozooma10"
+          },
+          "committer": {
+            "email": "98544147+ozooma10@users.noreply.github.com",
+            "name": "ozooma10",
+            "username": "ozooma10"
+          },
+          "distinct": true,
+          "id": "4a33ce2bcad431213a52e2bd40b543193bd5d35a",
+          "message": "Marshal PhysicsManager actor refresh onto BSService::TaskQueue",
+          "timestamp": "2026-12-09T20:57:05-05:00",
+          "tree_id": "872860295c0e9e12d6d16402b41e03ab7adde757",
+          "url": "https://github.com/ozooma10/osf-cbpc/commit/4a33ce2bcad431213a52e2bd40b543193bd5d35a"
+        },
+        "date": 1796868068028,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "solver/player (5 bones, scatter)",
+            "value": 88.3356,
+            "range": "± 6.55",
+            "unit": "ns/bone",
+            "extra": "median 89.65 ns, mean 89.76 ns"
+          },
+          {
+            "name": "solver/crowd (M2-scale)",
+            "value": 86.6663,
+            "range": "± 4.66",
+            "unit": "ns/bone",
+            "extra": "median 86.99 ns, mean 87.16 ns"
+          },
+          {
+            "name": "registry/current   1-thread",
+            "value": 31.0281,
+            "range": "± 0",
+            "unit": "ns/lookup",
+            "extra": "median 31.03 ns, mean 31.03 ns"
+          },
+          {
+            "name": "registry/snapshot  1-thread",
+            "value": 1.2498,
+            "range": "± 0",
+            "unit": "ns/lookup",
+            "extra": "median 1.25 ns, mean 1.25 ns"
           }
         ]
       }
