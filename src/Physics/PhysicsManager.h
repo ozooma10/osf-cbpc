@@ -55,5 +55,6 @@ namespace OSF::Physics
 		// frame forever, so with nothing tracked it must early-out without locking.
 		std::atomic<std::size_t> enabledCount{ 0 };
 		std::atomic<std::int64_t> lastRefreshMs{ 0 };
+		std::atomic<bool> refreshPending{ false };
 	};
 }

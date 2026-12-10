@@ -1,6 +1,7 @@
 #include "Physics/PhysicsManager.h"
 
 #include "Physics/PhysicsConfig.h"
+#include "Util/MainThreadQueue.h"
 
 #include <REX/W32/KERNEL32.h>
 
@@ -87,8 +88,20 @@ namespace OSF::Physics
 		if (!lastRefreshMs.compare_exchange_strong(prev, now, std::memory_order_relaxed)) {
 			return;  // another thread is taking this tick
 		}
-		// 3D / ProcessLists access belongs on the game thread.
-		SFSE::GetTaskInterface()->AddTask([]() { GetSingleton().RefreshActors(); });
+		if (refreshPending.exchange(true, std::memory_order_acq_rel)) {
+			return;  // refresh already queued on the main-thread drain
+		}
+		// 3D / ProcessLists access belongs on the single-threaded main drain (BSService::TaskQueue),
+		// never SFSE::TaskInterface job-pool workers.
+		OSF::Util::PostToMainThread(
+			[]() {
+				auto& pm = GetSingleton();
+				pm.refreshPending.store(false, std::memory_order_release);
+				pm.RefreshActors();
+			},
+			[]() {
+				GetSingleton().refreshPending.store(false, std::memory_order_release);
+			});
 	}
 
 	void PhysicsManager::RefreshActors()
